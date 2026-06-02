@@ -1,113 +1,122 @@
-# 흡연 여부 데이터 분석 — 팀 프로젝트 (9조)
+# Smoking Status and Health Indicators — Team EDA Project
 
-건강검진 데이터를 기반으로 흡연자와 비흡연자의 건강 지표 차이를 가설 설정과 통계 검정을 통해 탐색한 팀 EDA 프로젝트입니다.
+Team exploratory data analysis examining differences in health examination indicators between smokers and non-smokers.
 
 ---
 
-## 프로젝트 개요
+## Project Overview
 
-| 항목 | 내용 |
+| Item | Detail |
 |---|---|
-| 유형 | 팀 프로젝트 (9조, 4명) |
-| 기간 | 2026.04.28. ~ 2026.04.29. (2일) |
-| 과정 | OZ 코딩스쿨 AI 헬스케어 과정 팀 미니 프로젝트 |
-| 데이터 | `data/smoking_health_data.csv` |
-| 기술 스택 | Python, pandas, numpy, matplotlib, seaborn, scipy, sklearn |
+| Type | Team project (Group 9, 4 members) |
+| Duration | 2026-04-28 to 2026-04-29 (2 days) |
+| Course | OZ Coding School AI Healthcare course |
+| Dataset | `data/smoking_health_data.csv` |
+| Tech stack | Python, pandas, NumPy, matplotlib, seaborn, SciPy, scikit-learn |
+
+We explored whether health examination indicators show observable group differences between smokers and non-smokers using hypothesis-driven Exploratory Data Analysis (EDA) and statistical testing.
 
 ---
 
-## 나의 기여
+## Dataset
 
-- **가설 2 분석 코드 전체 직접 작성**
-  - Welch's t-test + Cohen's d 효과크기 분석
-  - 포인트 바이시리얼 상관계수 분석
-  - 주요 혈행 지표 쌍 산점도 + 추세선 비교
-  - 종합 혈행 위험 점수(표준화 합산 지표) 산출
-- **가설 2 발표 담당**
-  - 발표 순서: 분석 목적 → 대상 지표 소개 → 검정 결과 → 핵심 인사이트 제시
-
-가설 1, 가설 3 분석 코드는 다른 팀원이 작성했습니다.
-
----
-
-## 데이터
-
-| 항목 | 내용 |
+| Item | Detail |
 |---|---|
-| 파일명 | `smoking_health_data.csv` |
-| 크기 | 7,000행 × 18컬럼 |
-| 타겟 변수 | 흡연여부 (0: 비흡연 4,429명 / 1: 흡연 2,571명) |
-| 주요 변수 | 헤모글로빈, 혈압, 콜레스테롤, HDL, LDL, 중성지방, BMI, 공복혈당, 간 효소율, 혈청 크레아티닌 등 |
+| File | `data/smoking_health_data.csv` |
+| Size | 7,000 rows × 18 columns |
+| Target | smoking status (0 = non-smoker: 4,429 / 1 = smoker: 2,571) |
+| Key variables | hemoglobin, blood pressure, cholesterol, HDL, LDL, triglycerides, BMI, fasting blood glucose, liver enzyme ratio, serum creatinine |
 
-**결측치 처리**: 4개 컬럼(시력, 공복혈당, 혈압, 중성지방)에서 각 140개(2.0%) 결측 확인.
-단순 행 삭제 시 540행(7.7%) 손실이 발생하므로, 집단별(흡연/비흡연) 평균 대체 방식을 적용해 7,000행 전체를 유지했습니다.
+**Missing values:** 4 columns (vision, fasting blood glucose, blood pressure, triglycerides) each had 140 missing values (2.0%). A simple row drop would remove 540 rows (7.7%), so group-mean imputation by smoking status was applied to retain all 7,000 rows.
 
 ---
 
-## 분석 구조
+## Analysis Structure
 
-| 가설 | 주제 | 분석 방법 | 담당 |
+| Hypothesis | Topic | Method | By |
 |---|---|---|---|
-| **가설 1** | 건강 위험 점수(Risk Score) 분포 차이 | Mann-Whitney U 검정 | 팀원 |
-| **가설 2** | 혈행 관련 지표 6개의 집단 간 평균 차이 | Welch's t-test + Cohen's d + 포인트 바이시리얼 상관계수 + 산점도 | **본인** |
-| **가설 3** | 비만 지표 및 지질 대사 지표의 집단 간 차이 | t-test, Mann-Whitney U 검정 | 팀원 |
+| H1 | Health risk score distribution by smoking status | Mann-Whitney U test | Team members |
+| H2 | Group differences in 6 blood circulation indicators | Welch's t-test, Cohen's d, point-biserial correlation, scatter plots | **Own work** |
+| H3 | Obesity and lipid metabolism indicators | t-test, Mann-Whitney U test | Team members |
 
 ---
 
-## 주요 결과
+## Team Contributions
 
-> 아래 결과는 이 데이터셋에서의 관찰이며, 인과관계를 의미하지 않습니다.
+This is a team project. Analysis and code contributions were divided across four members.
 
-**가설 1 — 건강 위험 점수**
+**Own contribution (H2):**
+- Full analysis code for Welch's t-test + Cohen's d effect size
+- Point-biserial correlation analysis
+- Paired scatter plots with trend line comparison
+- Composite blood circulation risk score (standardized sum)
+- H2 presentation
 
-- 4개 지표(중성지방, 공복혈당, 콜레스테롤, 간 효소율)를 건강검진 기준으로 범주화하여 위험 점수를 산출했습니다.
-- Mann-Whitney U 검정 결과, 두 집단의 위험 점수 분포에서 통계적으로 유의미한 차이가 관찰되었습니다 (p < 0.001).
-- 고위험군(점수 5 이상) 비율: 비흡연군 약 9%, 흡연군 약 20%.
+H1 and H3 analysis code was written by other team members.
 
-**가설 2 — 혈행 관련 지표 (본인 담당)**
+---
 
-| 지표 | 방향 | 유의성 |
+## Key Findings
+
+> The following results are observations from this dataset. They do not imply causation and are not intended for medical diagnosis or clinical use.
+
+**H1 — Health Risk Score**
+
+- Risk scores built from 4 indicators (triglycerides, fasting glucose, cholesterol, liver enzyme ratio) categorized using health guideline thresholds.
+- Mann-Whitney U test: statistically significant difference in risk score distributions (p < 0.001).
+- High-risk rate (score ≥ 5): non-smoker group ~9%, smoker group ~20%.
+
+**H2 — Blood Circulation Indicators (own work)**
+
+| Indicator | Direction | Significance |
 |---|---|---|
-| 헤모글로빈 | 흡연군에서 높은 경향 (Cohen's d = 0.91) | 유의미 |
-| HDL | 비흡연군에서 높은 경향 | 유의미 |
-| 중성지방 | 흡연군에서 높은 경향 | 유의미 |
-| LDL | 흡연군에서 높은 경향 | 유의미 |
-| 혈압 | 흡연군에서 높은 경향 | 유의미 |
-| 총 콜레스테롤 | 두 집단 간 차이 작음 | 유의미하지 않음 (단, Chol/HDL 비율에서는 유의미한 차이 관찰) |
+| Hemoglobin | Higher in smoker group (Cohen's d = 0.91) | Significant |
+| HDL cholesterol | Higher in non-smoker group | Significant |
+| Triglycerides | Higher in smoker group | Significant |
+| LDL cholesterol | Higher in smoker group | Significant |
+| Blood pressure | Higher in smoker group | Significant |
+| Total cholesterol | Minimal difference between groups | Not significant (Chol/HDL ratio difference was significant) |
 
-- 헤모글로빈은 Cohen's d = 0.91로 가장 큰 효과크기를 보였습니다. 수치 증가를 건강 개선으로 해석하지 않도록 분석에서 주의를 기울였습니다.
-- 6개 지표 중 5개에서 통계적으로 유의미한 차이가 관찰되어 대립가설을 채택했습니다.
+5 of 6 indicators showed statistically significant group differences. Hemoglobin had the largest effect size (Cohen's d = 0.91); a higher hemoglobin value is not interpreted as a health improvement in this context.
 
-**가설 3 — 비만·지질 대사 지표**
+**H3 — Obesity and Lipid Metabolism**
 
-- 몸무게, BMI: 흡연 집단에서 높은 경향, t-test 유의미 (p < 0.05).
-- 중성지방: Mann-Whitney U 검정 결과 집단 간 분포 차이 유의미.
-- 총 콜레스테롤: 두 집단 간 차이 작음. Chol/HDL 비율은 흡연군에서 유의하게 높게 관찰됨 (7.3% → 14.5%).
-
----
-
-## 한계점
-
-- 이 분석은 탐색적 수준(EDA)이며, 집단 간 차이의 원인을 규명하지 않습니다.
-- 연령, 성별, 음주 여부 등 잠재적 혼란변수가 통제되지 않았습니다.
-- 3개 가설이 독립적으로 수립되어 지표 간 중복 분석이 일부 존재합니다 (중성지방이 가설 1, 2, 3 모두에 포함).
-- 표본 크기(n=7,000)가 크면 실질적으로 작은 차이도 통계적으로 유의하게 검출될 수 있습니다.
+- Weight, BMI: higher in smoker group (t-test p < 0.05).
+- Triglycerides: significant distribution difference (Mann-Whitney U).
+- Total cholesterol: minimal group difference; Chol/HDL ratio was significantly higher in the smoker group (7.3% → 14.5%).
 
 ---
 
-## 실행 방법
+## Limitations
+
+- This is exploratory analysis (EDA) and does not identify causes of observed differences.
+- Potential confounders (age, sex, alcohol use, exercise habits, etc.) were not controlled.
+- The three hypotheses were developed independently, leading to partial indicator overlap (triglycerides appears in H1, H2, and H3).
+- With n = 7,000, even small practical differences may reach statistical significance.
+- Results are not intended for medical diagnosis, clinical decision-making, or personal health decisions.
+
+---
+
+## Repository Structure
+
+```
+team-smoking-health-analysis/
+├── data/
+│   └── smoking_health_data.csv
+├── notebook/
+│   └── smoking_health_analysis_team.ipynb
+└── README.md
+```
+
+---
+
+## How to Run
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/gwonbyeonghag-hub/team-smoking-health-analysis.git
 cd team-smoking-health-analysis
 pip install pandas numpy matplotlib seaborn scipy scikit-learn
 jupyter notebook notebook/smoking_health_analysis_team.ipynb
 ```
 
-> 노트북은 로컬 Jupyter 환경 기준으로 정리되어 있습니다. 한글 폰트는 OS에 따라 자동으로 설정됩니다 (macOS: AppleGothic, Windows: Malgun Gothic, Linux: DejaVu Sans).
-
----
-
-## 발표 자료
-
-팀 발표 자료(PDF)는 별도로 존재하며, 이번 저장소에는 포함하지 않습니다.
+The notebook is designed for a local Jupyter environment. Korean font rendering is handled automatically (macOS: AppleGothic, Windows: Malgun Gothic, Linux: DejaVu Sans fallback).
